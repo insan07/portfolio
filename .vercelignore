@@ -1,0 +1,9 @@
+.git
+.openai
+node_modules
+dist
+tmp
+reference
+README-local-backup.md
+DEPLOYMENT.md
+ite*

@@ -1,35 +1,54 @@
-# Portfolio hosting
+# Deploy the portfolio on Vercel
 
-The portfolio is publicly hosted with Sites:
+Repository: https://github.com/insan07/portfolio
 
-https://mohamed-insan-portfolio.leapingcliff64.chatgpt.site
+Domain: `mohamedinsan.dev`, registered with Name.com.
 
-The first production deployment succeeded on December 3, 2026. The production build includes Mohamed's portrait and CV. Only the production output is served; the reverse engineering evidence is not in the deployment archive.
+The project includes `vercel.json` for Vite builds and React Router deep links. The production output is `dist`. No environment variables are required by the current application. `.vercelignore` excludes local reference artifacts, build output and working files from CLI uploads.
 
-## Name.com domain setup
+## Deploy through GitHub
 
-Both `mohamedinsan.dev` and `www.mohamedinsan.dev` are registered with the host and are pending DNS validation. The exact host-issued values are below.
+1. Sign in at https://vercel.com using your GitHub account.
+2. Choose **Add New → Project** and import `insan07/portfolio`.
+3. Confirm these settings:
 
-In Name.com, open the domain's DNS Records screen. For apex records, leave Host blank. Other Host values below are relative to `mohamedinsan.dev`.
+| Setting | Value |
+| --- | --- |
+| Framework Preset | Vite |
+| Root Directory | `./` |
+| Install Command | `npm ci` |
+| Build Command | `npm run build` |
+| Output Directory | `dist` |
+| Production Branch | `main` |
 
-| Type | Host | Answer |
-| --- | --- | --- |
-| A | (leave blank) | 162.159.143.30 |
-| A | (leave blank) | 172.66.3.26 |
-| CNAME | www | custom-domains.chatgpt.site. |
-| TXT | _openai-site-verification | openai-site-verification=SBANjOE2Pg3cRf7wUcbyXO4I2Cw1qiSBk6ifbUBgd7M |
-| TXT | _cf-custom-hostname | 25640f56-f8b3-468b-9ca2-76c3ef7b1e97 |
-| TXT | _openai-site-verification.www | openai-site-verification=rhbHKgIiG2rc7aR-oYiS2Qh4OgtCzOrvaFkTsY_Bo2A |
-| TXT | _cf-custom-hostname.www | e6ba8f30-103e-451b-bffc-7e8b8aa95e4f |
+4. Click **Deploy**. Wait for a successful deployment and open the returned `vercel.app` URL.
+5. Open the project's **Settings → Domains**. Add `mohamedinsan.dev` and `www.mohamedinsan.dev`; choose one as the primary domain and redirect the other to it.
+6. Copy the exact A/CNAME and any verification TXT records shown by Vercel. DNS targets can be specific to the project; do not use guessed targets.
+7. In Name.com, open **My Domains → mohamedinsan.dev → DNS Records**. Update the apex A record and the `www` CNAME using Vercel's values. In Name.com, leave Host blank for the apex and use `www` for the subdomain. Preserve unrelated email records.
+8. Return to Vercel and check that both domains have valid configuration and an HTTPS certificate.
 
-Replace the current apex parking A record (`91.195.240.94`) with the two hosting A records. Resolve any conflicting apex A/AAAA or www A/AAAA/CNAME records before routing traffic to the new host. Preserve email and other unrelated records.
+Once the GitHub project is connected, pushes to `main` trigger new production deployments.
 
-After saving DNS, refresh both custom domain statuses in Sites to check domain ownership and HTTPS certificate provisioning. The custom URLs are ready only when routing and SSL are active.
+## Deploy through the local CLI
 
-Official DNS help: https://www.name.com/support/articles/206127137-adding-dns-records-and-templates
+From `F:\projects\Portfolio`:
 
-## Deployment source
+```powershell
+vercel login
+vercel --prod
+```
 
-The Site identity is saved in `.openai/hosting.json`. Exact deployment and domain IDs are saved in `.openai/deployment.json`.
+Sign in when prompted, select the intended account, and link or create the portfolio project. For automatic GitHub deployments, connect `insan07/portfolio` in the Vercel project's Git settings.
 
-The isolated Git checkout used for publication is `tmp/hosting/.sites-checkout`. The main editable portfolio remains in the workspace root. Future edits must be copied into the publication checkout, built there, and synchronized through the Sites workflow before publishing a new version. Never create a replacement Site for this portfolio.
+## Migration from the previous host
+
+An earlier copy is hosted at https://mohamed-insan-portfolio.leapingcliff64.chatgpt.site.
+
+The previous host's A records (`162.159.143.30` and `172.66.3.26`), `custom-domains.chatgpt.site` CNAME, and OpenAI/Cloudflare TXT validation records belong to that deployment. Use the new Vercel project's DNS instructions when switching the domain. The previous deployment remains available until you choose to retire it.
+
+Official documentation:
+
+- https://vercel.com/docs/frameworks/frontend/vite
+- https://vercel.com/docs/deployments/git
+- https://vercel.com/docs/domains/set-up-custom-domain
+- https://www.name.com/support/articles/206127137-adding-dns-records-and-templates
